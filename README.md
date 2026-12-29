@@ -13,3 +13,4 @@ Zonder Supabase uitproberen: knop "Oefenen op dit apparaat".
 ## Versies
 - v0.1 MVP: lobby, spelcode, meerdere spelers (ook op één telefoon), eerste kamer met slot.
 - v0.2: spelers leveren vooraf zelf input aan; kamer "Het Familiegeheim" (wie zei dat?).
+- v0.3: rekenbunker (eigen sommen per speler), nieuwsstudio met nieuws van 2026, finale met doe-opdrachten.
