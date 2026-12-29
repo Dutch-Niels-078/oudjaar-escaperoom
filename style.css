@@ -17,3 +17,8 @@ label{display:block;margin-top:10px}
 .chip{display:inline-block;background:#3b378a;border-radius:99px;padding:4px 12px;margin:3px}
 #bar{position:sticky;top:0;background:#14123aee;text-align:center;font-weight:700;padding:6px;z-index:2}
 #bar:empty{display:none}
+button:disabled{opacity:.6}
+#qr{display:flex;justify-content:center}
+#qr img,#qr canvas{border:10px solid #fff;border-radius:8px}
+.confetti{position:fixed;top:-12px;width:9px;height:14px;animation:fall 3s linear forwards;pointer-events:none}
+@keyframes fall{to{transform:translateY(105vh) rotate(720deg)}}

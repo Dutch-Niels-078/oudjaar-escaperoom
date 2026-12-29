@@ -14,3 +14,13 @@ Zonder Supabase uitproberen: knop "Oefenen op dit apparaat".
 - v0.1 MVP: lobby, spelcode, meerdere spelers (ook op één telefoon), eerste kamer met slot.
 - v0.2: spelers leveren vooraf zelf input aan; kamer "Het Familiegeheim" (wie zei dat?).
 - v0.3: rekenbunker (eigen sommen per speler), nieuwsstudio met nieuws van 2026, finale met doe-opdrachten.
+- v1.0: timer van 45 minuten, hints, voorlezen, geluid, QR-uitnodiging, confetti, prijzen en aftellen naar 2027.
+
+## Voor de spelleider
+- Start als iedereen is aangemeld; dat mag ook dagen van tevoren (link delen, iedereen vult zijn input in).
+- Ukkies spelen op de telefoon van een volwassene: "+ Nog een speler op deze telefoon".
+- Houd dezelfde telefoon en browser aan; alleen die heeft de spelleiderknoppen.
+- Vastgelopen? "Sla deze kamer over".
+
+## Bronnen van de nieuwsvragen
+Nieuws van 2026 uit o.a. NOS, Sporza en NPR (niet letterlijk uit Jeugdjournaal-uitzendingen).

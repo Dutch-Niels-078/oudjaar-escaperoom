@@ -176,4 +176,3 @@ function done() {
   if (view === lastView) return;
   show(`<h1>🎆 Middernacht is terug!</h1><div class="card">De Tijddief is verslagen. Op naar 2027!<br>${game.players.map(p => `<span class="chip">⭐ ${esc(p.name)}</span>`).join("")}</div>`, view);
 }
-window.addEventListener("hashchange",()=>{}); start();
