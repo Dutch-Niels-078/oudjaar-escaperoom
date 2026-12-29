@@ -4,7 +4,6 @@ const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 
 const store = () => (net.local ? sessionStorage : localStorage);
 const net = { local: false, url: "", key: "" };
 let db, code, game, me = [], active = 0, timer, lastView = "";
-const hooks = { fields: [], rooms: [], tasks: [], header: [], after: [], done: [] };
 
 // Fout in de opslag zichtbaar maken in plaats van stil vastlopen.
 window.addEventListener("unhandledrejection", e => alert("Er ging iets mis: " + e.reason.message));
