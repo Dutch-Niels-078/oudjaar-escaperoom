@@ -2,10 +2,10 @@
 Escaperoom voor oudejaarsavond (2 t/m 99 jaar), met meerdere telefoons.
 
 ## Aan de slag
-1. Maak een gratis project op supabase.com.
+1. Het spel gebruikt het Supabase-project van Kermisflipper.
 2. SQL Editor: plak `supabase/schema.sql` en druk op Run.
 3. GitHub: Settings > Pages > Deploy from branch `main` / root.
-4. Open de Pages-link, vul Project URL en publishable (anon) key in en start een spel.
+4. Open de Pages-link en start een spel. URL en key staan al in `config.js` (project van Kermisflipper).
 5. Deel de uitnodiging met de andere telefoons.
 
 Zonder Supabase uitproberen: knop "Oefenen op dit apparaat".
