@@ -10,7 +10,7 @@ button.alt{background:#3b378a;color:#fff}
 button.wrong{background:#e5484d;color:#fff}
 input,select{background:#fff;color:#14123a}
 label{display:block;margin-top:10px}
-.big{font-size:2.6rem;text-align:center;letter-spacing:.15em}
+.big{font-size:2rem;text-align:center;letter-spacing:.15em}
 .emoji button{font-size:2.6rem}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .muted{color:#b9b6e8;font-size:.9rem}

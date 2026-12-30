@@ -3,6 +3,14 @@ const esc = s => String(s ?? "").replace(/[&<>"']/g, c => "&#" + c.charCodeAt(0)
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
 const store = () => (net.local ? sessionStorage : localStorage);
 const net = { local: false, url: "", key: "" };
+const random = n => Array.from(crypto.getRandomValues(new Uint8Array(n)));
+// Geheime sleutel van deze telefoon; de database bewaart er alleen een hash van.
+function token() {
+  let t = store().getItem("escape-token");
+  if (!t) { t = random(16).map(b => b.toString(16).padStart(2, "0")).join(""); store().setItem("escape-token", t); }
+  return t;
+}
+const backend = () => net.local ? localBackend() : supabaseBackend(net.url, net.key, token());
 let db, code, game, me = [], active = 0, timer, lastView = "";
 
 // Fout in de opslag zichtbaar maken in plaats van stil vastlopen.
@@ -51,16 +59,16 @@ async function create(local) {
     if (secretKey(net.key)) return alert("Dit is een geheime key. Gebruik de publishable/anon key.");
     store().setItem("u", net.url); store().setItem("k", net.key);
   }
-  db = local ? localBackend() : supabaseBackend(net.url, net.key);
-  code = Array.from({ length: 5 }, () => "ABCDEFGHJKLMNPRSTUVWXYZ"[Math.random() * 23 | 0]).join("");
-  await db.saveState(code, { phase: "lobby", room: 0 });
+  db = backend();
+  code = random(8).map(b => "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"[b % 32]).join("");
+  await db.create(code);
   localStorage.setItem("host:" + code, "1");
   location.hash = joinLink().split("#")[1];
   open(code);
 }
 async function open(g) {
   code = g;
-  db = net.local ? localBackend() : supabaseBackend(net.url, net.key);
+  db = backend();
   me = JSON.parse(store().getItem("me:" + code) || "[]");
   await refresh();
   clearInterval(timer);
@@ -82,7 +90,7 @@ const save = async p => { await db.savePlayer(code, p); lastView = ""; await ref
 
 function switcher() {
   const mine = game.players.filter(p => me.includes(p.id));
-  return mine.length > 1 ? `<div class="card">Wie heeft de telefoon? ${mine.map(p => `<button class="${p.id === me[active] ? "" : "alt"}" data-sw="${p.id}">${esc(p.name)}</button>`).join("")}</div>` : "";
+  return mine.length > 1 ? `<div class="card">Wie heeft de telefoon? ${mine.map(p => `<button class="${p.id === me[active] ? "" : "alt"}" data-sw="${esc(p.id)}">${esc(p.name)}</button>`).join("")}</div>` : "";
 }
 function bindSwitch() {
   document.querySelectorAll("[data-sw]").forEach(b => b.onclick = () => { active = me.indexOf(b.dataset.sw); lastView = ""; render(); });
